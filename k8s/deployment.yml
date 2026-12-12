@@ -14,8 +14,17 @@ spec:
       labels:
         app: hivebox
     spec:
+      automountServiceAccountToken: false  
       containers:
       - name: hivebox
         image: hivebox:v0.3.0
+        resources:
+          requests:
+            ephemeral-storage: "50Mi"
+            memory: "40Mi"
+            cpu: "10m"
+          limits:
+            memory: "90Mi"
+            cpu: "20m"  
         ports: 
         - containerPort: 5000
