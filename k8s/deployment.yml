@@ -17,7 +17,7 @@ spec:
       automountServiceAccountToken: false  
       containers:
       - name: hivebox
-        image: hivebox:v0.3.0
+        image: ghcr.io/enas-herz/devops-hands-on-project-hivebox:v0.4.0
         resources:
           requests:
             ephemeral-storage: "50Mi"
