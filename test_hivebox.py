@@ -1,9 +1,12 @@
 """Test HiveBox Endpoints"""
 import datetime as dt
 import requests
+import pytest
 from project import VERSION
 from hivebox import print_version
 from hivebox import print_temperature
+from hivebox import app
+
 def test_version():
     """Test /version Endpoint"""
     result = print_version()
@@ -26,3 +29,29 @@ def test_temperature_mock(monkeypatch):
     result = print_temperature()
     assert "temperature" in result
     assert isinstance(result["temperature"],float)
+@pytest.fixture(name="api_link")
+def check_api():
+    """api test"""
+    return app.test_client()
+
+def test_version_api(api_link):
+    """version api test"""
+    response = api_link.get("/version")
+    assert response.status_code == 200
+    assert response.json["version"] == VERSION
+
+def test_metrics_api(api_link):
+    """metrics api test"""
+    response = api_link.get("/metrics")
+    assert response.status_code == 200
+    assert "flask_http_request_exceptions_total" in response.text
+
+def test_temperature_api(api_link,monkeypatch):
+    """temperature api test"""
+    def mock_get(*_args, **_kwargs):
+        return MockResponse()
+    monkeypatch.setattr(requests, "get", mock_get)
+    response = api_link.get("/temperature")
+    assert response.status_code == 200
+    assert response.json["temperature"] == 12.15
+    assert response.json["status"] == "Good"
