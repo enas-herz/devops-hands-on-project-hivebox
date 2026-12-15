@@ -25,6 +25,5 @@ spec:
             cpu: "10m"
           limits:
             memory: "90Mi"
-            cpu: "20m"  
         ports: 
         - containerPort: 5000
